@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>儿童识字小报生成工具</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 儿童识字小报生成器</h1>
+            <p>输入主题，一键生成带拼音的识字小报图片</p>
+        </header>
+
+        <!-- API 设置区域 -->
+        <section class="section api-section" id="apiSection">
+            <h2>⚙️ API 设置</h2>
+            <div class="form-group">
+                <label for="apiKey">API 密钥</label>
+                <input type="password" id="apiKey" placeholder="输入你的 nano-banana-pro API Key">
+                <small class="hint">密钥仅保存在本地浏览器中，不会上传到任何服务器</small>
+            </div>
+            <button class="btn btn-secondary" id="saveApiKey">保存密钥</button>
+        </section>
+
+        <!-- 输入区域 -->
+        <section class="section input-section">
+            <h2>✏️ 小报信息</h2>
+            <div class="form-group">
+                <label for="sceneSelect">选择主题场景</label>
+                <select id="sceneSelect">
+                    <option value="">-- 请选择场景 --</option>
+                    <!-- 选项会通过 JS 动态填充 -->
+                </select>
+                <small class="hint">选择预设场景会自动填充标题和词汇</small>
+            </div>
+
+            <div class="form-group">
+                <label for="customScene">或自定义场景</label>
+                <input type="text" id="customScene" placeholder="例如：太空、海洋、森林">
+            </div>
+
+            <div class="form-group">
+                <label for="title">小报标题</label>
+                <input type="text" id="title" placeholder="例如：《快乐逛超市》">
+            </div>
+
+            <div class="form-group">
+                <label>📚 自动生成词汇（可编辑）</label>
+                <div class="vocab-section">
+                    <div class="vocab-group">
+                        <h4>核心角色与设施</h4>
+                        <textarea id="coreVocab" rows="3" placeholder="每行一个词汇，格式：拼音 汉字"></textarea>
+                    </div>
+                    <div class="vocab-group">
+                        <h4>常见物品/工具</h4>
+                        <textarea id="itemVocab" rows="4" placeholder="每行一个词汇，格式：拼音 汉字"></textarea>
+                    </div>
+                    <div class="vocab-group">
+                        <h4>环境与装饰</h4>
+                        <textarea id="envVocab" rows="3" placeholder="每行一个词汇，格式：拼音 汉字"></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 提示词预览 -->
+        <section class="section prompt-section">
+            <h2>👀 生成提示词预览</h2>
+            <div class="prompt-preview" id="promptPreview">
+                <pre><code id="promptCode"></code></pre>
+            </div>
+            <button class="btn btn-secondary" id="generatePrompt">生成提示词</button>
+        </section>
+
+        <!-- 生成结果 -->
+        <section class="section result-section">
+            <h2>🖼️ 生成结果</h2>
+            <div class="image-container" id="imageContainer">
+                <div class="placeholder" id="placeholder">
+                    <p>生成的小报图片将显示在这里</p>
+                </div>
+                <img id="resultImage" style="display: none;" alt="生成的识字小报">
+            </div>
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="generateImage" disabled>🎨 生成图片</button>
+                <button class="btn btn-secondary" id="downloadImage" disabled>💾 下载图片</button>
+            </div>
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>正在生成小报，请稍候...</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>💡 适合 5-9 岁儿童识字使用 | 图片由 AI 生成</p>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/vocabulary.js"></script>
+    <script src="js/prompt-generator.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
